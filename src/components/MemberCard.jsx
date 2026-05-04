@@ -1,21 +1,12 @@
 import React from 'react';
 
-const MemberCard = ({ name, emoji, famousLine, role, color }) => {
+const MemberCard = ({ name, image, famousLine, role, color }) => {
   return (
-    <div
-      style={{ ...styles.card }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'translateY(-10px)';
-        e.currentTarget.style.boxShadow = '0 15px 35px rgba(0,0,0,0.08)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.05)';
-      }}
-    >
-      {/* Avatar Circle */}
+    <div style={styles.card}>
+
+      {/* IMAGE */}
       <div style={{ ...styles.avatar, borderColor: color }}>
-        {emoji}
+        <img src={image} alt={name} style={styles.img} />
       </div>
 
       <h3 style={styles.name}>{name}</h3>
@@ -23,17 +14,7 @@ const MemberCard = ({ name, emoji, famousLine, role, color }) => {
 
       <p style={styles.line}>"{famousLine}"</p>
 
-      <button
-        style={{ ...styles.button, borderColor: color, color: color }}
-        onMouseEnter={(e) => {
-          e.target.style.backgroundColor = color;
-          e.target.style.color = '#fff';
-        }}
-        onMouseLeave={(e) => {
-          e.target.style.backgroundColor = 'transparent';
-          e.target.style.color = color;
-        }}
-      >
+      <button style={{ ...styles.button, borderColor: color, color }}>
         View Profile
       </button>
     </div>
@@ -42,60 +23,51 @@ const MemberCard = ({ name, emoji, famousLine, role, color }) => {
 
 const styles = {
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#fff',
     borderRadius: '14px',
     padding: '2rem 1.5rem',
     textAlign: 'center',
     boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
     transition: 'all 0.3s ease',
-    cursor: 'pointer',
     border: '1px solid #E5E7EB'
   },
 
   avatar: {
-    width: '70px',
-    height: '70px',
+    width: '80px',
+    height: '80px',
     margin: '0 auto 1rem',
     borderRadius: '50%',
     border: '2px solid',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '2rem',
-    backgroundColor: '#F9FAFB'
+    overflow: 'hidden'
+  },
+
+  img: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover'
   },
 
   name: {
     fontSize: '1.25rem',
-    fontWeight: '600',
-    color: '#111827',
-    marginBottom: '0.3rem'
+    fontWeight: '600'
   },
 
   role: {
     fontSize: '0.85rem',
-    color: '#6B7280',
-    marginBottom: '1rem'
+    color: '#6B7280'
   },
 
   line: {
     fontStyle: 'italic',
-    color: '#374151',
-    fontSize: '0.9rem',
-    marginBottom: '1.5rem',
-    lineHeight: '1.4',
-    minHeight: '40px'
+    margin: '1rem 0'
   },
 
   button: {
-    padding: '0.5rem 1.3rem',
+    padding: '0.5rem 1.2rem',
     borderRadius: '6px',
     border: '1px solid',
-    backgroundColor: 'transparent',
-    cursor: 'pointer',
-    transition: 'all 0.3s ease',
-    fontSize: '0.85rem',
-    fontWeight: '500'
+    background: 'transparent',
+    cursor: 'pointer'
   }
 };
 

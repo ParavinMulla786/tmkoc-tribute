@@ -1,6 +1,6 @@
 import React from 'react';
 import Button from './Button';
-import bgImage from '../assets/image.png';
+import bgImage from '../assets/image1.png';
 
 const Hero = () => {
   return (

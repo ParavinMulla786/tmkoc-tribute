@@ -8,43 +8,38 @@ const Members = () => {
   const filteredMembers =
     filter === "All"
       ? characters
-      : characters.filter((c) => c.role === filter);
+      : characters.filter((c) => c.group === filter);
 
   return (
-    <section id="members" style={styles.section}>
-      
+    <section style={styles.section}>
       <div style={styles.container}>
-        
-        <div style={styles.header}>
-          <h2 style={styles.title}>Gokuldham Members</h2>
-          <p style={styles.subtitle}>
-            Meet the people who make this society joyful and unforgettable
-          </p>
 
-          {/* Filter Buttons */}
-          <div style={styles.filters}>
-            {["All", "Family", "Tapu Sena"].map((item) => (
-              <button
-                key={item}
-                style={{
-                  ...styles.filterBtn,
-                  backgroundColor: filter === item ? '#2563EB' : 'transparent',
-                  color: filter === item ? '#fff' : '#374151'
-                }}
-                onClick={() => setFilter(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
+        <h2 style={styles.title}>Gokuldham Members</h2>
+
+        {/* FILTER */}
+        <div style={styles.filters}>
+          {["All", "Family", "Tapu Sena"].map((item) => (
+            <button
+              key={item}
+              onClick={() => setFilter(item)}
+              style={{
+                ...styles.filterBtn,
+                backgroundColor: filter === item ? '#2563EB' : 'transparent',
+                color: filter === item ? '#fff' : '#000'
+              }}
+            >
+              {item}
+            </button>
+          ))}
         </div>
 
+        {/* CARDS */}
         <div style={styles.grid}>
           {filteredMembers.map((character, index) => (
             <MemberCard
               key={index}
               name={character.name}
-              emoji={character.emoji}
+              image={character.image}
               famousLine={character.famousLine}
               role={character.role}
               color={character.color}
@@ -58,56 +53,28 @@ const Members = () => {
 };
 
 const styles = {
-  section: {
-    padding: '5rem 0',
-    backgroundColor: '#F9FAFB'
-  },
-
-  container: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '0 6%'
-  },
-
-  header: {
-    textAlign: 'center',
-    marginBottom: '3rem'
-  },
-
-  title: {
-    fontSize: '2.4rem',
-    fontWeight: '700',
-    color: '#111827',
-    marginBottom: '0.5rem'
-  },
-
-  subtitle: {
-    fontSize: '1rem',
-    color: '#6B7280',
-    maxWidth: '500px',
-    margin: '0 auto 1.5rem'
-  },
+  section: { padding: '4rem 0', background: '#f9fafb' },
+  container: { maxWidth: '1100px', margin: 'auto' },
+  title: { textAlign: 'center', fontSize: '2rem' },
 
   filters: {
     display: 'flex',
     justifyContent: 'center',
-    gap: '1rem',
-    flexWrap: 'wrap'
+    gap: '10px',
+    margin: '20px 0'
   },
 
   filterBtn: {
-    padding: '0.4rem 1rem',
+    padding: '6px 14px',
     borderRadius: '20px',
-    border: '1px solid #E5E7EB',
-    cursor: 'pointer',
-    fontSize: '0.85rem',
-    transition: '0.3s'
+    border: '1px solid #ddd',
+    cursor: 'pointer'
   },
 
   grid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-    gap: '2rem'
+    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+    gap: '20px'
   }
 };
 
